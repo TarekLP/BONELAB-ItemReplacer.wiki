@@ -2,7 +2,7 @@
 
 This is an example that explains in detail how the Config file works.
 
-## Example
+### Example Code
 
 ```json
 {
@@ -59,7 +59,7 @@ It has been added to be able to avoid having to make multiple entries for the sa
 
 Though it allows for more things.
 
-## Example
+### Example Code
 
 ```json
 {
