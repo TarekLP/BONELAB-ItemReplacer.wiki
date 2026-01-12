@@ -19,7 +19,6 @@ This is an example that explains in detail how the Config file works.
         {
           "original": "c1534c5a-a6b5-4177-beb8-04d947756e41",
           "replacement": "Remox.RemoxsWeaponPack.Spawnable.AKM",
-          "isRegEx": false
         }
       ]
     }
@@ -76,7 +75,7 @@ Though it allows for more things.
         {
           "original": "(.*?)",
           "replacement": "BaBaCorp.BaBasToybox.Spawnable.MikuPlush",
-          "isRegEx": true
+          "type": "regex"
         }
       ]
     }
@@ -84,7 +83,7 @@ Though it allows for more things.
 }
 ```
 
-To use regex, in the entry you have to set the `isRegEx` property to `true`.
+To use regex, in the entry you have to set the `type` property to `regex`.
 
 Now what `(.*?)` does is match EVERYTHING. That means it's gonna replace EVERYTHING with a [Miku Plush](https://mod.io/g/bonelab/m/babacorps-toybox). I doubt any genuine serious replacer would need to do that, but you can.
 
