@@ -8,23 +8,31 @@ This is an example that explains in detail how the Config file works.
 {
   "$schema": "https://raw.githubusercontent.com/TarekLP/BONELAB-ItemReplacer/refs/heads/master/Utilities/schema.json",
   "name": "Simple",
+  "description": "A simple replacer that replaces the base game AKM with the Remox's Weapon Pack one!",
   "color": "#FFEA00",
   "id": "simple",
   "enabled": true,
+  "dependencies": [
+    {
+      "title": "Remox's Weapon Pack",
+      "barcode": "Remox.RemoxsWeaponPack",
+      "modId": 5278839
+    }
+  ],
   "categories": [
     {
       "name": "AKM",
+      "description": "I wonder what this does",
       "enabled": true,
       "entries": [
         {
           "original": "c1534c5a-a6b5-4177-beb8-04d947756e41",
-          "replacement": "Remox.RemoxsWeaponPack.Spawnable.AKM",
+          "replacement": "Remox.RemoxsWeaponPack.Spawnable.AKM"
         }
       ]
     }
   ]
 }
-
 ```
 
 <img width="340" height="80" alt="The Button that appears in the BoneMenu" src="https://github.com/user-attachments/assets/45222f17-1215-4d66-9649-62db5749effc" />
@@ -32,23 +40,32 @@ This is an example that explains in detail how the Config file works.
 
 The first two properties - `name` and `color` are purely you could say decorational. They are used when creating the page & button in the Menu (as shown in the picture above).
 
+There's also an **optional** property - `description`, which provides a tooltip on the button that navigates to the page of the replacer. You can put anything there - what it does or something else.
+
 The `id` is a property that MUST be unique, you cannot register two configs with the same ID.
 
 The `$schema` property allows for a code/text editor (like [Visual Studio Code](https://code.visualstudio.com/)) to know how the config file is supposed to work, providing autocompletion, showing descriptions of properties and other useful things.
 
 The replacer can be disabled or enabled using the `enabled` property.
 
+There's also another **optional** property - `dependencies`. This property holds a list of mod.io mods that are required for the replacer to function correctly. To set up correctly, you need to define the following for each mod:
+- `title` - this will appear on the menu when the mod is missing, PLEASE set it to the actual mod name, not something else.
+- `barcode` - the barcode of the pallet/mod. This can usually be taken from one of the replacements (the format usually is `[pallet barcode].Spawnable.[item name]`)
+- `modId` - this is the ID of the mod, which is used to install the mod DIRECTLY from the game (requires [LabFusion](https://github.com/Lakatrazz/BONELAB-Fusion)). This can retrieved from the mod page. (see image below)
+
+<img width="490" height="237" alt="The location of the mod id on the mod.io page" src="https://github.com/user-attachments/assets/6b707661-338f-40c9-890e-067f005d1b04" />
+
 The way replacements are handled is pretty simple:
 
 - The config file has categories, which can be enabled or disabled by the player via the BoneMenu.
 
+- Those categories can also have descriptions! (optional)
+
 - These categories hold `entries`, which contain the actual replacements.
 
-- For each replacement, you have to define the original (this is a barcode, you can use RegEx here, see the `02 - RegEx` example for more information) and a replacement (`replacement` property, also a barcode).
+- For each replacement, you have to define the original (this is a barcode, you can use RegEx here, see the `2.2 - RegEx` example for more information) and a replacement (`replacement` property, also a barcode).
 
 In this case, the replacer has only ONE category - **AKM**. This category contains one entry, which replaces `c1534c5a-a6b5-4177-beb8-04d947756e41` (base game AKM. For list of barcodes of the base game spawnables, go to the [Barcode List](https://github.com/TarekLP/BONELAB-ItemReplacer/blob/master/Utilities/BarcodeList.md)) with the [Remox's Weapon Pack AKM](https://mod.io/g/bonelab/m/remoxs-weapon-pack).
-
-This is about it. This might change in the future.
 
 # 2 - Advanced
 
