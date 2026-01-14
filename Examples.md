@@ -45,7 +45,7 @@ There's also an **optional** property - `description`, which provides a tooltip 
 
 The `id` is a property that MUST be unique, you cannot register two configs with the same ID.
 
-The `$schema` property allows for a code/text editor (like [Visual Studio Code](https://code.visualstudio.com/)) to know how the config file is supposed to work, providing autocompletion, showing descriptions of properties and other useful things.
+The `$schema` property allows for a code/text editor (like [Visual Studio Code](https://code.visualstudio.com/)) to know how the config file is supposed to work, providing autocompletion, showing descriptions of properties and other useful things. For the most up-to-date schema, set the `$schema` property to `https://raw.githubusercontent.com/TarekLP/BONELAB-ItemReplacer/refs/heads/master/Utilities/schema.json`
 
 The replacer can be disabled or enabled using the `enabled` property.
 
