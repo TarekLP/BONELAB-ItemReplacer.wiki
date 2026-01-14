@@ -112,16 +112,16 @@ Let's focus on a little fragment of code, an entry in a category in this case.
 
 ```json
 {
-      "name": "Miku Plush",
-      "enabled": true,
-      "entries": [
-        {
-          "original": "(.*?)",
-          "replacement": "BaBaCorp.BaBasToybox.Spawnable.MikuPlush",
-          "type": "regex"
-        }
-      ]
-    },
+  "name": "Miku Plush",
+  "enabled": true,
+  "entries": [
+    {
+      "original": "(.*?)",
+      "replacement": "BaBaCorp.BaBasToybox.Spawnable.MikuPlush",
+      "type": "regex"
+    }
+  ]
+}
 ```
 
 To use regex, in the entry you have to set the `type` property to `regex`.
@@ -130,4 +130,40 @@ Now what `(.*?)` does is match EVERYTHING. That means it's gonna replace EVERYTH
 
 Does it actually have any real use case that's not replacing everything? If barcodes for different variants of code are similar, then you can simply use one entry to replace all of the variants with something.
 
-# THIS IS A WORK IN PROGRESS!!!
+## 2.2 - Scriban
+
+You've probably never heard this word before, it's a library that allows for really complex and cool things
+
+Let's focus on another entry
+
+```json
+{
+  "name": "Miku NPC",
+  "description": "Replaces all NPCs with a Hatsune Miku NPC",
+  "enabled": true,
+  "entries": [
+    {
+      "original": "{{ tags | array.contains `NPC` }}",
+      "replacement": "QuAd.HatsuneMiku.Spawnable.HatsuneMiku",
+      "type": "scriban"
+    }
+  ]
+}
+```
+
+Now what this does is... you can already see in the description.
+
+To use [Scriban](https://github.com/scriban/scriban), you have to set the `type` property to `scriban`. This will allow you do all sorts of interesting replacements. But what does the `original` property actually do?
+
+The `original` has a structure like this:
+- All of the contents are in `{{ }}`, this signals to the parser for Scriban that it should replace things here
+- We reference the `tags` property, which is an array of strings/text. The tags allow to differentiate crates, for example NPCs have the `NPC` tag, melee weapons have the `Melee` tag and so on.
+- Typically, to use a method in C# you would have to do `method(args)`, but here it's a bit different. To call a method on a property you have to add `|` and the name of the method. In this case that would be `array.contains` which checks if the array (`tags`) has a value, this value is indicated by a parameter in the method (parameters are after the method, example: `method param1 param2`). In this case the parameter is `NPC`.
+
+This will either replace the entire thing with `true` or `false`. If `true`, it will be replaced.
+
+A list of the methods available in Scriban and generally how to work /w it can be found [here](https://github.com/scriban/scriban/tree/master/doc).
+
+A list of properties can be found here (page not created yet).
+
+### THIS IS A WORK IN PROGRESS!!!
