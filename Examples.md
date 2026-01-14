@@ -27,7 +27,8 @@ This is an example that explains in detail how the Config file works.
       "entries": [
         {
           "original": "c1534c5a-a6b5-4177-beb8-04d947756e41",
-          "replacement": "Remox.RemoxsWeaponPack.Spawnable.AKM"
+          "replacement": "Remox.RemoxsWeaponPack.Spawnable.AKM",
+          "type": "compare"
         }
       ]
     }
@@ -64,6 +65,8 @@ The way replacements are handled is pretty simple:
 - These categories hold `entries`, which contain the actual replacements.
 
 - For each replacement, you have to define the original (this is a barcode, you can use RegEx here, see the `2.2 - RegEx` example for more information) and a replacement (`replacement` property, also a barcode).
+
+- You can also set the type (available: `compare`, `regex` or `scriban`). By default the `compare` one is set, which means in most cases you won't have to even add the `type` property. The `compare` type checks if the barcode is **equal** to the barcode of the spawnable being spawned. On how to use the other types, check the [2.1 - RegEx](https://github.com/TarekLP/BONELAB-ItemReplacer/wiki/Examples#21---regex) and [2.2 - Scriban](https://github.com/TarekLP/BONELAB-ItemReplacer/wiki/Examples#22---scriban) sections
 
 In this case, the replacer has only ONE category - **AKM**. This category contains one entry, which replaces `c1534c5a-a6b5-4177-beb8-04d947756e41` (base game AKM. For list of barcodes of the base game spawnables, go to the [Barcode List](https://github.com/TarekLP/BONELAB-ItemReplacer/blob/master/Utilities/BarcodeList.md)) with the [Remox's Weapon Pack AKM](https://mod.io/g/bonelab/m/remoxs-weapon-pack).
 
