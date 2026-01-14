@@ -41,6 +41,8 @@ This is an example that explains in detail how the Config file works.
 
 The first two properties - `name` and `color` are purely you could say decorational. They are used when creating the page & button in the Menu (as shown in the picture above).
 
+The `color` property MUST be in the format `#RRGGBB` (aka HEX Color), you can easily get the the hex color by using an online color picker such as [HTML Color Codes](https://htmlcolorcodes.com/)
+
 There's also an **optional** property - `description`, which provides a tooltip on the button that navigates to the page of the replacer. You can put anything there - what it does or something else.
 
 The `id` is a property that MUST be unique, you cannot register two configs with the same ID.
