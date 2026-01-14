@@ -1,4 +1,4 @@
-# 01 - Basics
+# 1 - Basics
 
 This is an example that explains in detail how the Config file works.
 
@@ -50,13 +50,9 @@ In this case, the replacer has only ONE category - **AKM**. This category contai
 
 This is about it. This might change in the future.
 
-# 02 - Regex
+# 2 - Advanced
 
-This example showcases how powerful the option to use RegEx actually is.
-
-It has been added to be able to avoid having to make multiple entries for the same spawnable but different variants.
-
-Though it allows for more things.
+This example will showcase the more advanced options that the ItemReplacer offers. In most cases you won't have to use them.
 
 ### Example Code
 
@@ -64,12 +60,59 @@ Though it allows for more things.
 {
   "$schema": "https://raw.githubusercontent.com/TarekLP/BONELAB-ItemReplacer/refs/heads/master/Utilities/schema.json",
   "name": "Miku",
+  "description": "A silly replacer that has Hatsune Miku replacements. Why did I do this? Purely for testing purposes",
   "color": "#00FFFF",
   "id": "miku-all",
+  "dependencies": [
+    {
+      "title": "Baba's Toybox",
+      "barcode": "BaBaCorp.BaBasToybox",
+      "modId": 5029559
+    },
+    {
+      "title": "Hatsune Miku NPCs",
+      "barcode": "QuAd.HatsuneMiku",
+      "modId": 5629247
+    }
+  ],
   "enabled": true,
   "categories": [
     {
-      "name": "Miku",
+      "name": "Miku Plush",
+      "enabled": false,
+      "entries": [
+        {
+          "original": "(.*?)",
+          "replacement": "BaBaCorp.BaBasToybox.Spawnable.MikuPlush",
+          "type": "regex"
+        }
+      ]
+    },
+    {
+      "name": "Miku NPC",
+      "description": "Replaces all NPCs with a Hatsune Miku NPC",
+      "enabled": true,
+      "entries": [
+        {
+          "original": "{{ tags | array.contains `NPC` }}",
+          "replacement": "QuAd.HatsuneMiku.Spawnable.HatsuneMiku",
+          "type": "scriban"
+        }
+      ]
+    }
+  ]
+}
+```
+
+Because there are A LOT of things here, let's split this into multiple sections.
+
+## 2.1 - RegEx
+
+Let's focus on a little fragment of code, an entry in a category in this case.
+
+```json
+{
+      "name": "Miku Plush",
       "enabled": true,
       "entries": [
         {
@@ -78,13 +121,13 @@ Though it allows for more things.
           "type": "regex"
         }
       ]
-    }
-  ]
-}
+    },
 ```
 
 To use regex, in the entry you have to set the `type` property to `regex`.
 
 Now what `(.*?)` does is match EVERYTHING. That means it's gonna replace EVERYTHING with a [Miku Plush](https://mod.io/g/bonelab/m/babacorps-toybox). I doubt any genuine serious replacer would need to do that, but you can.
 
-Does it actually have any real use case thats not replacing everything? I have no clue, but you can try to do something with it.
+Does it actually have any real use case that's not replacing everything? If barcodes for different variants of code are similar, then you can simply use one entry to replace all of the variants with something.
+
+# THIS IS A WORK IN PROGRESS!!!
