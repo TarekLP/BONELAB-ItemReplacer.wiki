@@ -1,4 +1,4 @@
-## 01 - Basics
+# 01 - Basics
 
 This is an example that explains in detail how the Config file works.
 
