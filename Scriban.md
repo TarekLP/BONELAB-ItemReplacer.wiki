@@ -1,6 +1,11 @@
 # 1 - How to use the properties
 
-By default, properties of the crate for the spawnable being spawned are imported. What that means is you can access any property of that crate just by writing the properties name. For example `{{ tags | array.contains ``NPC`` }}` (replace `` with `).
+By default, properties of the Crate for the Spawnable being spawned are imported. What that means is you can access any property of that crate just by writing the properties name. 
+
+For example: 
+```
+{{ tags | array.contains `NPC` }}
+```
 
 # 2 - Types
 
