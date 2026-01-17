@@ -60,7 +60,7 @@ This is the title of the Pallet. This is intended to be shown in for example the
 
 This is the description of the Pallet. This is intended to be shown in for example the Spawn Gun
 
-### `Author` (type `string`)
+### `Author` (type: `string`)
 
 This property has the author of the Pallet. This can be used to filter pallets by author in the Spawn Gun
 
@@ -80,7 +80,7 @@ This is a list of tags (strings/text). Tags are usually intended to mark their c
 
 This is the version of the Pallet.
 
-### `SDKVersion` (type `string`)
+### `SDKVersion` (type: `string`)
 
 This is the version of the MarrowSDK.
 
@@ -112,7 +112,7 @@ This is the title of the ChangeLog.
 
 This is the version that the ChangeLog is for
 
-### `Text` (type `string`)
+### `Text` (type: `string`)
 
 This is the text. It contains the actual list of changes in the version, if provided by the mod creator
 
