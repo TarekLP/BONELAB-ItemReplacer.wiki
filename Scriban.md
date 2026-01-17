@@ -46,6 +46,8 @@ This is the Pallet that contains the crate.
 
 ## 2.2 - Pallet
 
+Pallets contain the information about the mod, they also hold all of the crates
+
 ### `Barcode` (type: `string`)
 
 This is a unique identifier for the Pallet, no other Pallet can have the same one
@@ -100,6 +102,8 @@ This is a list of dependencies.
 
 ## 2.3 - ChangeLog
 
+A ChangeLog provides details about what was changed in a provided version
+
 ### `Title` (type: `string`)
 
 This is the title of the ChangeLog.
@@ -114,7 +118,7 @@ This is the text. It contains the actual list of changes in the version, if prov
 
 ## 2.4 - DataCard/BoneTag
 
-DataCard and BoneTag are basically the same.
+DataCard and BoneTag are basically the same. DataCards contain music and ambience tracks and/or BoneTags
 
 ### `Barcode` (type: `string`)
 
