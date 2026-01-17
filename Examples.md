@@ -182,10 +182,8 @@ The `original` has a structure like this:
 - We reference the `tags` property, which is an array of strings/text. The tags allow to differentiate crates, for example NPCs have the `NPC` tag, melee weapons have the `Melee` tag and so on.
 - Typically, to use a method in C# you would have to do `method(args)`, but here it's a bit different. To call a method on a property you have to add `|` and the name of the method. In this case that would be `array.contains` which checks if the array (`tags`) has a value, this value is indicated by a parameter in the method (parameters are after the method, example: `method param1 param2`). In this case the parameter is `NPC`.
 
-This will either replace the entire thing with `true` or `false`. If `true`, it will be replaced.
+This will either replace the entire thing with `true` or `false`. If `true`, it will be replaced. (Fun fact: just by writing `true` into the `original` property will replace everything)
 
 A list of the methods available in Scriban and generally how to work /w it can be found [here](https://github.com/scriban/scriban/tree/master/doc).
 
-A list of properties can be found here (page not created yet).
-
-### THIS IS A WORK IN PROGRESS!!!
+A list of properties can be found [here](https://github.com/TarekLP/BONELAB-ItemReplacer/wiki/Scriban)
