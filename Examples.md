@@ -1,3 +1,12 @@
+# 0 - Introduction
+
+Before you go on to actual examples, there is some information that's crucial for you to start making your own replacers.
+Actually it's just one piece of information.
+
+All of the example files are to be placed in `Game Directory > UserData > ItemReplacer > Configs`.
+This folder contains ALL of the actual replacers. That's where your own replacer will be located.
+The replacer file must be in that folder in order for the mod to load it.
+
 # 1 - Basics
 
 This is an example that explains in detail how the Config file works.
