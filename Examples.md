@@ -193,6 +193,6 @@ The `original` has a structure like this:
 
 This will either replace the entire thing with `true` or `false`. If `true`, it will be replaced. (Fun fact: just by writing `true` into the `original` property will replace everything)
 
-A list of the methods available in Scriban and generally how to work /w it can be found [here](https://github.com/scriban/scriban/tree/master/doc).
+A documentation on how to use Scriban and all of the methods can be found [here](https://scriban.github.io/docs/).
 
 A list of properties can be found [here](https://github.com/TarekLP/BONELAB-ItemReplacer/wiki/Scriban)
